@@ -1,5 +1,11 @@
 {
   "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "uuid": [
+        "../../types/uuid.d.ts"
+      ]
+    },
     "declarationDir": "lib",
     "outDir": "lib",
     "rootDir": "src",

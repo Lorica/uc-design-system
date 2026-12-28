@@ -1,0 +1,45 @@
+diff --git a/node_modules/uuid/package.json b/node_modules/uuid/package.json
+index d0af3f8..9d0cbb2 100644
+--- a/node_modules/uuid/package.json
++++ b/node_modules/uuid/package.json
+@@ -36,12 +36,24 @@
+       },
+       "default": "./dist/esm-browser/index.js"
+     },
+-    "./package.json": "./package.json"
++    "./package.json": "./package.json",
++    "./v4": {
++      "node": {
++        "import": "./dist/esm/v4.js",
++        "require": "./v4.cjs"
++      },
++      "browser": {
++        "import": "./dist/esm-browser/v4.js",
++        "require": "./v4.cjs"
++      },
++      "default": "./dist/esm-browser/v4.js"
++    }
+   },
+   "module": "./dist/esm/index.js",
+   "browser": {
+     "./dist/esm/index.js": "./dist/esm-browser/index.js",
+-    "./dist/cjs/index.js": "./dist/cjs-browser/index.js"
++    "./dist/cjs/index.js": "./dist/cjs-browser/index.js",
++    "./v4.js": "./dist/esm-browser/v4.js"
+   },
+   "files": [
+     "dist",
+diff --git a/node_modules/uuid/v4.cjs b/node_modules/uuid/v4.cjs
+new file mode 100644
+index 0000000..90e7b3f
+--- /dev/null
++++ b/node_modules/uuid/v4.cjs
+@@ -0,0 +1 @@
++module.exports = require("./dist/cjs/index.js").v4;
+diff --git a/node_modules/uuid/v4.js b/node_modules/uuid/v4.js
+new file mode 100644
+index 0000000..90e7b3f
+--- /dev/null
++++ b/node_modules/uuid/v4.js
+@@ -0,0 +1 @@
++module.exports = require("./dist/cjs/index.js").v4;
